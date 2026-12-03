@@ -1,0 +1,7 @@
+id,respondent_id,attendee,email,time,room,session,text
+F-101,P-001,Alice Tran,alice.tran@example.com,09:10,Room A,Opening Keynote,The audio keeps cutting out during the keynote.
+F-102,P-001,Alice Tran,alice.tran@example.com,09:42,Room A,Opening Keynote,"Sound cut out again, couldn't hear the speaker."
+F-103,P-002,Ben Carter,,09:25,Room A,Opening Keynote,Speaker was crackling the whole time.
+F-104,P-003,Chloe Nguyen,,14:20,,,Mic kept buzzing and distorting during the workshop.
+F-105,P-004,Dan Okafor,,10:05,Room B,Design Systems Talk,Projector was too dim to read the slides.
+F-106,P-005,Eva Lindqvist,,14:35,Room C,Cloud Panel,Wi-Fi dropped constantly.

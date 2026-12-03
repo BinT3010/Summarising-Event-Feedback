@@ -1,0 +1,15 @@
+id,respondent_id,attendee,email,time,room,session,text
+T-01,,Minh Le,minh@example.com,09:05,room a,Keynote,The mic was buzzing non-stop.
+T-02,,MINH LE,MINH@example.com,09:50,A,Keynote,Microphone buzzing again!!
+T-03,,Hoa Pham,,09:20,Rm A,Keynote,"Audio was crystal clear but the Wi-Fi kept dropping."
+T-04,,Khoa Tran,,11:50,Room B,Panel,Speakers crackling at the end of the panel.
+T-05,,Lan Vo,,12:15,Room B,Panel,Could not hear anything in the Q&A.
+T-06,,Nam Do,,14:10,,,"Sound was distorted, really hard to hear."
+T-07,,Quynh Ho,,14:00,Room C,Workshop,Mic kept cutting out.
+T-08,,Tuan Bui,,10:30,,,Internet connection was very slow.
+T-09,,Hai Ngo,,10:15,Room D,Talk,Wifi down for everyone.
+T-10,,Vy Dang,,,Room E,Demo,The projector was blurry and it was way too hot in here.
+T-11,,Phuc Ly,,lunch time,Room A,,The speaker was boring.
+T-12,,,,15:30,Room C,,Great event! Loved the talks.
+T-13,,Linh Mai,,16:00,Room F,Closing,Air conditioning was freezing.
+T-14,,Duc Vu,,16:20,,,"So cold in there, the AC was way too strong."
