@@ -144,10 +144,11 @@ const FLAG_STYLE = {
   anonymous: ["b-gray", "user"],
   ambiguous_name: ["b-amber", "user"],
   manual_category: ["b-gray", "edit"],
+  no_problem: ["b-green", "check"],
 };
 // Các cờ hiển thị trên thẻ (các cờ còn lại xem trong drawer)
 const CARD_FLAGS = ["duplicate_sender", "near_duplicate", "different_wording", "missing_room",
-  "missing_time", "invalid_time", "tentative", "unclassified", "outside_slots", "ambiguous_name"];
+  "missing_time", "invalid_time", "tentative", "unclassified", "no_problem", "outside_slots", "ambiguous_name"];
 
 function badge(f) {
   const [cls, ic] = FLAG_STYLE[f.code] || ["b-gray", "info"];
@@ -313,6 +314,8 @@ function openDrawer(id, scroll = true) {
         <span class="badge ${CONF[x.status[c.key]]?.[0] || "b-gray"}">${esc(CONF[x.status[c.key]]?.[1] || "—")}</span></div>
         <div class="d">${x.manual_category ? "Set manually" : "Matched: " + (words.map((w) => `<code>${esc(w)}</code>`).join(", ") || "—")}</div></div>`;
     }).join("")
+    : x.flags.some((f) => f.code === "no_problem")
+    ? `<div class="flag"><span class="badge b-green">No problem (NONE)</span><div class="d">Praise only – excluded from the organiser summary and the incident log.</div></div>`
     : `<div class="flag"><span class="badge b-red">Unclassified</span><div class="d">No issue keywords were found. Edit the response to choose an issue type manually.</div></div>`;
   const ignored = x.ignored_clauses.length
     ? `<div class="sec">Ignored as praise / not a problem</div>${x.ignored_clauses.map((c) => `<div class="flag d">“${esc(c)}”</div>`).join("")}` : "";

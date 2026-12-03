@@ -61,6 +61,7 @@ FLAG_LABELS = {
     "tentative": "Tentative Placement",
     "awaiting": "Awaiting Placement",
     "unclassified": "Unclassified (Needs Review)",
+    "no_problem": "No Problem Reported",
     "anonymous": "Anonymous",
     "ambiguous_name": "Ambiguous Name",
     "manual_category": "Category Set Manually",
@@ -200,7 +201,9 @@ def _prepare(records: list[dict], slots: list[Slot]) -> list[Resp]:
             resp.flag("anonymous", "No respondent ID, name or email - counted as a separate person.")
         if resp.overridden:
             resp.flag("manual_category")
-        if not cats:
+        if not cats and not override and cls.no_problem:
+            resp.flag("no_problem", "Praise only (Problem_Type = NONE) - excluded from both counts.")
+        elif not cats:
             resp.flag("unclassified", "No known problem keywords found - assign a category manually.")
         if resp.room is None:
             resp.flag("missing_room", f'Room given as "{room_raw}".' if room_raw else "Room left blank.")
@@ -275,6 +278,8 @@ def _issue_summary(resps: list[Resp]) -> list[dict]:
     order = {c.key: i for i, c in enumerate(CATEGORIES)}
     buckets: dict[str, list[Resp]] = defaultdict(list)
     for r in sorted(resps, key=Resp.order_key):
+        if r.has("no_problem"):
+            continue  # NONE: không tính vào tóm tắt cho ban tổ chức
         for c in (r.categories or [UNCLASSIFIED.key]):
             buckets[c].append(r)
     issues = []
@@ -602,7 +607,8 @@ def analyze(records: list[dict], settings: Optional[dict] = None) -> dict:
             "unresolved_groups": len(incidents) - len(placed),
             "awaiting_placement": len(awaiting),
             "tentative_responses": len({rid for i in incidents for rid in i["tentative_ids"]}),
-            "unclassified": sum(1 for r in resps if not r.categories),
+            "unclassified": sum(1 for r in resps if not r.categories and not r.has("no_problem")),
+            "no_problem": sum(1 for r in resps if r.has("no_problem")),
             "duplicates": sum(1 for r in resps if r.has("duplicate_sender")),
         },
         "issues": issues,

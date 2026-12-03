@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Report documents (not part of the code)
+*.docx
+*.pdf

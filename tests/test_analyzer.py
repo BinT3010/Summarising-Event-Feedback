@@ -263,6 +263,18 @@ class TestEdgeCases(unittest.TestCase):
         self.assertEqual(r["summary"]["unclassified"], 1)
         self.assertEqual(r["issues"][-1]["key"], "other")
 
+    def test_praise_only_is_none_and_excluded(self):
+        r = analyze([rec("1", "A", "09:10", "A", "Mic buzzing"),
+                     rec("2", "B", "10:00", "A", "Great event! Loved the talks.")])
+        resp = {x["id"]: x for x in r["responses"]}
+        codes = {f["code"] for f in resp["2"]["flags"]}
+        self.assertIn("no_problem", codes)
+        self.assertNotIn("unclassified", codes)
+        self.assertEqual(r["summary"]["unclassified"], 0)
+        self.assertEqual(r["summary"]["no_problem"], 1)
+        self.assertEqual([i["key"] for i in r["issues"]], ["audio"])
+        self.assertEqual(resp["2"]["incident_ids"], [])
+
     def test_manual_override(self):
         r = analyze([rec("1", "A", "10:00", "A", "Something odd happened", categories=["lighting"])])
         self.assertEqual(r["incidents"][0]["category"], "lighting")

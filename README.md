@@ -14,7 +14,7 @@ Chỉ cần **Python 3.10+**, không phải cài thêm thư viện.
 ```bash
 python server.py              # mở http://127.0.0.1:8000 trong trình duyệt
 python cli.py data/sample_feedback.csv     # báo cáo ngay trên terminal
-python -m unittest discover -s tests       # chạy 34 unit test
+python -m unittest discover -s tests       # chạy 37 unit test
 ```
 
 ## Cấu trúc

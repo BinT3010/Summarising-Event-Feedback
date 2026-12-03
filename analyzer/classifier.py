@@ -114,6 +114,12 @@ class Classification:
     scores: dict[str, int] = field(default_factory=dict)
     evidence: dict[str, list[str]] = field(default_factory=dict)  # từ khoá đã khớp
     ignored_clauses: list[str] = field(default_factory=list)  # mệnh đề khen, bị bỏ qua
+    kept_clauses: list[str] = field(default_factory=list)  # mệnh đề còn lại sau khi bỏ lời khen
+
+    @property
+    def no_problem(self) -> bool:
+        """True khi phản hồi chỉ gồm lời khen (NONE trong báo cáo): không tính vào bước đếm."""
+        return not self.categories and not self.kept_clauses and bool(self.ignored_clauses)
 
     @property
     def primary(self) -> str:
@@ -156,6 +162,7 @@ def classify(text: str) -> Classification:
         if not kept:
             continue
         clause = " , ".join(kept)
+        result.kept_clauses.append(clause)
         for cat in CATEGORIES:
             score, hits = 0, []
             for rx, w in cat.patterns:
